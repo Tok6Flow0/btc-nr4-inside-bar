@@ -1,5 +1,9 @@
 # BTC NR4 + Inside Bar
 
+**[Backtest data](backtests/README.md)** · [Download results ZIP](https://github.com/Tok6Flow0/btc-nr4-inside-bar/releases/download/v1.1.0/backtest-data.zip) · [Monthly P&L](backtests/monthly.csv) · [All scenarios](backtests/scenarios.csv)
+
+The default simulations contain **567 closed trades** across 2 separate samples. Flusso lists these as self-reported historical signals. These runs have no signed paper or live execution record.
+
 A free [Flusso Community prompt](https://flusso.stream/community?repo=Tok6Flow0%2Fbtc-nr4-inside-bar) for BTCUSDT perpetuals, with a [Pine v6 strategy](nr4.pine) and a [Python simulator](strategy.py). The strategy enters at the close of a narrow four-hour candle. It does not wait for the next candle to break the range.
 
 [Strategy prompt](STRATEGY.md) · [Binance results](reports/README.md) · [BingX results](reports/bingx/README.md) · [MIT license](LICENSE)

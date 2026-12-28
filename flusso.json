@@ -1,14 +1,31 @@
 {
   "schema": "flusso.strategy/v1",
   "name": "BTC NR4 + Inside Bar",
-  "summary": "BTCUSDT perpetual signals at the 4h close after a narrow inside bar, with daily bias, EMA and SuperTrend filters, independent ATR stops and two simulated positions.",
+  "summary": "Study four-hour BTCUSDT volatility breakouts with EMA, daily and SuperTrend filters. Includes historical signal outcomes for Binance and BingX.",
   "kind": "prompt",
-  "version": "1.0.0",
-  "markets": ["crypto-perpetuals"],
-  "venues": { "reads": ["binance"], "trades": [] },
+  "version": "1.1.0",
+  "markets": [
+    "crypto-perpetuals"
+  ],
+  "venues": {
+    "reads": [
+      "binance"
+    ],
+    "trades": []
+  },
   "decision": "rules",
   "strategyType": "directional",
   "prompt": "STRATEGY.md",
   "flow": "flow.json",
-  "license": "MIT"
+  "license": "MIT",
+  "evidence": [
+    {
+      "mode": "signal",
+      "trades": "backtests/binance-btcusdt-post.csv"
+    },
+    {
+      "mode": "signal",
+      "trades": "backtests/bingx-btcusdt-post.csv"
+    }
+  ]
 }

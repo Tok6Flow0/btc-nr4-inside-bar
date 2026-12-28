@@ -153,7 +153,11 @@ class PublicationTests(unittest.TestCase):
         m = json.loads((ROOT / "flusso.json").read_text())
         self.assertEqual((m["schema"], m["kind"]), ("flusso.strategy/v1", "prompt"))
         self.assertEqual(m["venues"]["trades"], [])
-        self.assertNotIn("evidence", m)
+        self.assertEqual(len(m["evidence"]), 2)
+        for record in m["evidence"]:
+            self.assertEqual(record["mode"], "signal")
+            self.assertNotIn("attestation", record)
+            self.assertTrue(record["trades"].startswith("backtests/"))
         self.assertTrue(0 < (ROOT / m["prompt"]).stat().st_size <= 96 * 1024)
         flow = json.loads((ROOT / m["flow"]).read_text())
         self.assertEqual(flow["schemaVersion"], "flusso.strategy_flow.v2")
