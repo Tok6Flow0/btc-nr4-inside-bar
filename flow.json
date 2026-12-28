@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "flusso.strategy_flow.v2",
+  "inputs": [
+    { "id": "btc", "kind": "market", "title": "BTCUSDT perpetual and funding", "venue": "binance" },
+    { "id": "book", "kind": "parameter", "title": "Simulated positions and stops" }
+  ],
+  "nodes": [
+    { "id": "clock", "kind": "trigger", "title": "4h close", "schedule": "FREQ=HOURLY;INTERVAL=4", "timezone": "UTC" },
+    { "id": "valid", "kind": "condition", "title": "Complete candles and reconciled state?" },
+    { "id": "missing", "kind": "end", "title": "Unavailable" },
+    { "id": "manage", "kind": "compute", "title": "Funding and exits by leg", "detail": ["Existing stop, then profitable SuperTrend flip", "Break-even at 1.5R or a favorable close from bar 35", "Trailing stop at 2 ATR after break-even"] },
+    { "id": "setup", "kind": "condition", "title": "NR4 inside bar and width above its mean?", "emphasis": "key" },
+    { "id": "trend", "kind": "condition", "title": "Daily bias, EMA and SuperTrend alignment", "out": ["long", "short", "flat"] },
+    { "id": "size", "kind": "size", "title": "100 USDT fixed notional", "notionalUsd": 100, "join": "any" },
+    { "id": "limits", "kind": "risk", "title": "Margin, side and two-leg limit satisfied?" },
+    { "id": "entry", "kind": "record", "title": "Simulated entry with 2.5 ATR stop" },
+    { "id": "log", "kind": "record", "title": "Signals, exits and open legs", "join": "any" }
+  ],
+  "outputs": [
+    { "id": "signals", "kind": "signal", "title": "Simulation journal" }
+  ],
+  "edges": [
+    { "from": "clock", "to": "valid" },
+    { "from": "btc", "to": "valid" },
+    { "from": "book", "to": "valid" },
+    { "from": "valid.no", "to": "missing" },
+    { "from": "valid.yes", "to": "manage" },
+    { "from": "manage", "to": "setup" },
+    { "from": "setup.no", "to": "log" },
+    { "from": "setup.yes", "to": "trend" },
+    { "from": "trend.long", "to": "size", "label": "Long" },
+    { "from": "trend.short", "to": "size", "label": "Short" },
+    { "from": "trend.flat", "to": "log", "label": "No alignment" },
+    { "from": "size", "to": "limits" },
+    { "from": "limits.yes", "to": "entry" },
+    { "from": "limits.no", "to": "log" },
+    { "from": "entry", "to": "log" },
+    { "from": "log", "to": "signals" }
+  ]
+}
