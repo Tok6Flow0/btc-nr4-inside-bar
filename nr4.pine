@@ -1,0 +1,115 @@
+//@version=6
+// SPDX-License-Identifier: MIT
+// Original BTCUSDT research companion inspired by Toby Crabel and GoodMorning.
+// https://www.tradingview.com/script/6lJHnZvc-Toby-Crabel-NR4-IB-Close-Entry/
+// https://www.reddit.com/r/pinescript/comments/1yuu0h5/
+// TradingView uses chart history, its own intrabar fill order and contract rounding.
+// Small cash orders can round to zero. Funding is excluded. See Python for the reports.
+strategy("BTC NR4 + Inside Bar · 4H", overlay = true, initial_capital = 1000,
+     default_qty_type = strategy.cash, default_qty_value = 100,
+     commission_type = strategy.commission.percent, commission_value = 0.05, slippage = 3,
+     margin_long = 10, margin_short = 10, pyramiding = 2, close_entries_rule = "ANY",
+     process_orders_on_close = true, calc_on_every_tick = false, calc_on_order_fills = false)
+
+string preset = input.string("Post", "Entry rules", options = ["Post", "Strict", "Author inputs"])
+bool trail = input.bool(true, "Trail by 2 ATR after break-even")
+bool takeProfit = input.bool(false, "Enable 2R limit")
+bool cutLoss = input.bool(false, "Close losing legs after 35 bars")
+int startAt = input.time(timestamp("01 Jan 2020 00:00 +0000"), "Start")
+int endAt = input.time(timestamp("28 Dec 2026 00:00 +0000"), "End / flatten")
+
+const int FOUR_HOURS = 14400000
+if not chart.is_standard or not timeframe.isminutes or timeframe.multiplier != 240 or time % FOUR_HOURS != 0
+    runtime.error("Select standard 4H candles aligned to 00:00 UTC.")
+if not barstate.isfirst and time != time_close[1]
+    runtime.error("Missing candles. Select a continuous BTCUSDT perpetual chart.")
+if endAt <= startAt or startAt % FOUR_HOURS != 0 or endAt % FOUR_HOURS != 0
+    runtime.error("Set start before end and align both times to UTC 4H boundaries.")
+
+// At midnight the preceding six completed bars form the previous UTC day.
+// Hold this bias constant through the 20:00 bar, including its closing tick.
+var int dayBias = 0
+if time % 86400000 == 0 and bar_index >= 6
+    dayBias := close[1] >= open[6] ? 1 : -1
+
+float fast = ta.ema(close, 7)
+float slow = ta.ema(close, 180)
+[_, gateTrend] = ta.supertrend(5.2, 10)
+[_, exitTrend] = ta.supertrend(1.3, 10)
+float atr = ta.atr(14)
+float width = 4 * ta.stdev(close, 10, true)
+bool wide = width > ta.sma(width, 10)
+bool author = preset == "Author inputs"
+float span = high - low
+bool narrow = span < ta.lowest(span[1], author ? 4 : 3)
+bool inside = high < high[1] and low > low[1]
+bool aligned = narrow and inside and (preset != "Post" or wide)
+bool buy = fast > slow and (author ? narrow : aligned and gateTrend < 0 and dayBias == 1)
+bool sell = fast < slow and aligned and gateTrend > 0 and (author or dayBias == -1)
+
+// Each entry has one bracket. Distinct OCA groups prevent a fill on one leg
+// from reducing the other leg's protective order. Relative profit uses fill ticks.
+type Leg
+    string key
+    int side
+    float risk
+    float stop
+
+protect(Leg leg) =>
+    float ticks = takeProfit ? math.round(2 * leg.risk / syminfo.mintick) : na
+    strategy.exit("X" + leg.key, from_entry = leg.key, oca_name = leg.key,
+         stop = leg.stop, profit = ticks)
+
+var array<Leg> legs = array.new<Leg>()
+if barstate.isconfirmed and legs.size() > 0
+    // Resolve each ID anew. Closing the oldest trade can shift the other to slot 0.
+    for i = legs.size() - 1 to 0
+        Leg leg = legs.get(i)
+        int slot = -1
+        if strategy.opentrades > 0 and strategy.opentrades.entry_id(0) == leg.key
+            slot := 0
+        else if strategy.opentrades > 1 and strategy.opentrades.entry_id(1) == leg.key
+            slot := 1
+        if slot < 0
+            legs.remove(i)
+            continue
+
+        int s = leg.side
+        float fill = strategy.opentrades.entry_price(slot)
+        int age = bar_index - strategy.opentrades.entry_bar_index(slot)
+        float edge = s * (close - fill)
+        float excursion = s > 0 ? high - fill : fill - low
+        bool arm = excursion >= 1.5 * leg.risk or (age >= 35 and edge >= 0)
+        if arm or s * (leg.stop - fill) >= 0
+            float advance = trail ? math.max(0, edge - 2 * atr) : 0
+            float candidate = math.round_to_mintick(fill + s * advance)
+            leg.stop := s > 0 ? math.max(leg.stop, candidate) : math.min(leg.stop, candidate)
+
+        // Pine's SuperTrend sign is negative in a rising trend.
+        bool flip = exitTrend != exitTrend[1] and exitTrend == s and edge > 0
+        bool timed = cutLoss and age >= 35 and edge < 0
+        bool crossed = s * (close - leg.stop) <= 0
+        if time_close >= endAt or flip or timed or crossed
+            strategy.cancel("X" + leg.key)
+            string why = time_close >= endAt ? "End" : flip ? "SuperTrend" : timed ? "Time" : "Break-even"
+            strategy.close(leg.key, comment = why, immediately = true)
+        else
+            protect(leg)
+
+// Use the full available warm-up even if the test starts later. Never open on
+// the flattening close. The broker emulator counts pending market exits until filled.
+int side = buy ? 1 : sell ? -1 : 0
+bool eligible = bar_index >= 179 and time >= startAt and time_close < endAt
+if barstate.isconfirmed and eligible and side != 0 and strategy.opentrades < 2 and side * strategy.position_size >= 0
+    string key = (side > 0 ? "L" : "S") + str.tostring(time)
+    float risk = math.max(syminfo.mintick, 2.5 * atr)
+    float initialStop = math.round_to_mintick(close - side * risk)
+    if initialStop > 0 and side * (close - initialStop) > 0
+        Leg fresh = Leg.new(key, side, risk, initialStop)
+        legs.push(fresh)
+        strategy.entry(key, side > 0 ? strategy.long : strategy.short)
+        protect(fresh)
+
+plot(fast, "EMA 7", color = color.teal)
+plot(slow, "EMA 180", color = color.orange)
+plot(wide ? 1 : 0, "BB width above average", display = display.data_window)

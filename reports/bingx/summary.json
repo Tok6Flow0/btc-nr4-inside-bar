@@ -1,0 +1,412 @@
+{
+  "venue": "bingx",
+  "market": "BingX BTC-USDT perpetual",
+  "bars": 8250,
+  "start_utc": "2023-03-24T00:00:00Z",
+  "end_exclusive_utc": "2026-12-28T00:00:00Z",
+  "profiles": {
+    "Post": {
+      "config": {
+        "profile": "post",
+        "fee": 0.0005,
+        "slippage_ticks": 3,
+        "trail": true,
+        "target": false,
+        "time_close": false,
+        "use_funding": true
+      },
+      "metrics": {
+        "trades": 197,
+        "wins": 103,
+        "win_pct": 52.28426396,
+        "net_usdt": 69.67651825,
+        "return_pct": 6.96765182,
+        "max_drawdown_pct": -4.8874468,
+        "profit_factor": 1.21358485,
+        "fees_paid_usdt": 19.71681153,
+        "funding_cashflow_usdt": -0.78621431,
+        "long_count": 109,
+        "long_net_usdt": 42.99861063,
+        "short_net_usdt": 26.67790762,
+        "peak_legs": 2,
+        "exit_counts": {
+          "stop": 88,
+          "supertrend": 61,
+          "trail": 38,
+          "break_even": 10
+        }
+      },
+      "calendar_pct": {
+        "2023": -1.71113731,
+        "2024": 3.68696752,
+        "2025": 2.58717229,
+        "2026": 2.3130238
+      }
+    },
+    "Author inputs": {
+      "config": {
+        "profile": "author",
+        "fee": 0.0005,
+        "slippage_ticks": 3,
+        "trail": true,
+        "target": false,
+        "time_close": false,
+        "use_funding": true
+      },
+      "metrics": {
+        "trades": 473,
+        "wins": 246,
+        "win_pct": 52.00845666,
+        "net_usdt": 244.20308267,
+        "return_pct": 24.42030827,
+        "max_drawdown_pct": -6.67801105,
+        "profit_factor": 1.33966022,
+        "fees_paid_usdt": 47.35951211,
+        "funding_cashflow_usdt": -18.7612695,
+        "long_count": 306,
+        "long_net_usdt": 152.13075963,
+        "short_net_usdt": 92.07232304,
+        "peak_legs": 2,
+        "exit_counts": {
+          "stop": 198,
+          "trail": 83,
+          "supertrend": 158,
+          "break_even": 34
+        }
+      },
+      "calendar_pct": {
+        "2023": 2.57260309,
+        "2024": 10.49246129,
+        "2025": 0.33748766,
+        "2026": 9.41176534
+      }
+    },
+    "Strict": {
+      "config": {
+        "profile": "strict",
+        "fee": 0.0005,
+        "slippage_ticks": 3,
+        "trail": true,
+        "target": false,
+        "time_close": false,
+        "use_funding": true
+      },
+      "metrics": {
+        "trades": 301,
+        "wins": 157,
+        "win_pct": 52.15946844,
+        "net_usdt": 190.49044038,
+        "return_pct": 19.04904404,
+        "max_drawdown_pct": -7.6395791,
+        "profit_factor": 1.38416631,
+        "fees_paid_usdt": 30.17672112,
+        "funding_cashflow_usdt": -3.6439546,
+        "long_count": 163,
+        "long_net_usdt": 157.1979535,
+        "short_net_usdt": 33.29248688,
+        "peak_legs": 2,
+        "exit_counts": {
+          "stop": 133,
+          "supertrend": 95,
+          "trail": 54,
+          "break_even": 19
+        }
+      },
+      "calendar_pct": {
+        "2023": 2.34641509,
+        "2024": 3.74630942,
+        "2025": 1.95892126,
+        "2026": 9.9652305
+      }
+    }
+  },
+  "controls": {
+    "Post": {
+      "runs": 200,
+      "candidates": 227,
+      "min_trades": 174,
+      "max_trades": 203,
+      "return_pct_p05": 0.97389483,
+      "return_pct_p50": 10.78177777,
+      "return_pct_p95": 18.19245133,
+      "at_least_actual": 154
+    },
+    "Author inputs": {
+      "runs": 200,
+      "candidates": 1270,
+      "min_trades": 469,
+      "max_trades": 516,
+      "return_pct_p05": 6.18548425,
+      "return_pct_p50": 16.66205635,
+      "return_pct_p95": 24.57299368,
+      "at_least_actual": 13
+    }
+  },
+  "sensitivity": {
+    "No funding": {
+      "start_utc": "2023-03-24T00:00:00Z",
+      "config": {
+        "profile": "post",
+        "fee": 0.0005,
+        "slippage_ticks": 3,
+        "trail": true,
+        "target": false,
+        "time_close": false,
+        "use_funding": false
+      },
+      "metrics": {
+        "trades": 197,
+        "wins": 96,
+        "win_pct": 48.73096447,
+        "net_usdt": 70.46273256,
+        "return_pct": 7.04627326,
+        "max_drawdown_pct": -4.77853138,
+        "profit_factor": 1.21567286,
+        "fees_paid_usdt": 19.71681153,
+        "funding_cashflow_usdt": 0.0,
+        "long_count": 109,
+        "long_net_usdt": 50.97035124,
+        "short_net_usdt": 19.49238132,
+        "peak_legs": 2,
+        "exit_counts": {
+          "stop": 88,
+          "supertrend": 61,
+          "trail": 38,
+          "break_even": 10
+        }
+      }
+    },
+    "Double fees and slippage": {
+      "start_utc": "2023-03-24T00:00:00Z",
+      "config": {
+        "profile": "post",
+        "fee": 0.001,
+        "slippage_ticks": 6,
+        "trail": true,
+        "target": false,
+        "time_close": false,
+        "use_funding": true
+      },
+      "metrics": {
+        "trades": 197,
+        "wins": 96,
+        "win_pct": 48.73096447,
+        "net_usdt": 49.75487748,
+        "return_pct": 4.97548775,
+        "max_drawdown_pct": -5.27483973,
+        "profit_factor": 1.14806915,
+        "fees_paid_usdt": 39.43359185,
+        "funding_cashflow_usdt": -0.78613815,
+        "long_count": 109,
+        "long_net_usdt": 31.94974414,
+        "short_net_usdt": 17.80513334,
+        "peak_legs": 2,
+        "exit_counts": {
+          "stop": 88,
+          "supertrend": 61,
+          "trail": 38,
+          "break_even": 10
+        }
+      }
+    },
+    "2R limit enabled": {
+      "start_utc": "2023-03-24T00:00:00Z",
+      "config": {
+        "profile": "post",
+        "fee": 0.0005,
+        "slippage_ticks": 3,
+        "trail": true,
+        "target": true,
+        "time_close": false,
+        "use_funding": true
+      },
+      "metrics": {
+        "trades": 207,
+        "wins": 109,
+        "win_pct": 52.65700483,
+        "net_usdt": 34.99696394,
+        "return_pct": 3.49969639,
+        "max_drawdown_pct": -3.22137719,
+        "profit_factor": 1.10092433,
+        "fees_paid_usdt": 20.71378096,
+        "funding_cashflow_usdt": -0.49646835,
+        "long_count": 116,
+        "long_net_usdt": 23.28204116,
+        "short_net_usdt": 11.71492278,
+        "peak_legs": 2,
+        "exit_counts": {
+          "stop": 91,
+          "target": 43,
+          "supertrend": 45,
+          "trail": 17,
+          "break_even": 11
+        }
+      }
+    },
+    "Trailing stop disabled": {
+      "start_utc": "2023-03-24T00:00:00Z",
+      "config": {
+        "profile": "post",
+        "fee": 0.0005,
+        "slippage_ticks": 3,
+        "trail": false,
+        "target": false,
+        "time_close": false,
+        "use_funding": true
+      },
+      "metrics": {
+        "trades": 197,
+        "wins": 99,
+        "win_pct": 50.25380711,
+        "net_usdt": 67.26908657,
+        "return_pct": 6.72690866,
+        "max_drawdown_pct": -4.79438699,
+        "profit_factor": 1.20574672,
+        "fees_paid_usdt": 19.71933586,
+        "funding_cashflow_usdt": -1.01956926,
+        "long_count": 109,
+        "long_net_usdt": 44.19942524,
+        "short_net_usdt": 23.06966134,
+        "peak_legs": 2,
+        "exit_counts": {
+          "stop": 88,
+          "supertrend": 94,
+          "break_even": 15
+        }
+      }
+    },
+    "Exit losers from bar 35": {
+      "start_utc": "2023-03-24T00:00:00Z",
+      "config": {
+        "profile": "post",
+        "fee": 0.0005,
+        "slippage_ticks": 3,
+        "trail": true,
+        "target": false,
+        "time_close": true,
+        "use_funding": true
+      },
+      "metrics": {
+        "trades": 199,
+        "wins": 98,
+        "win_pct": 49.24623116,
+        "net_usdt": 65.76945765,
+        "return_pct": 6.57694577,
+        "max_drawdown_pct": -4.92380173,
+        "profit_factor": 1.19815543,
+        "fees_paid_usdt": 19.92236706,
+        "funding_cashflow_usdt": -1.01615692,
+        "long_count": 110,
+        "long_net_usdt": 46.69785059,
+        "short_net_usdt": 19.07160707,
+        "peak_legs": 2,
+        "exit_counts": {
+          "stop": 86,
+          "supertrend": 61,
+          "trail": 38,
+          "time": 11,
+          "break_even": 3
+        }
+      }
+    },
+    "Post \u00b7 2026 only": {
+      "start_utc": "2026-01-01T00:00:00Z",
+      "config": {
+        "profile": "post",
+        "fee": 0.0005,
+        "slippage_ticks": 3,
+        "trail": true,
+        "target": false,
+        "time_close": false,
+        "use_funding": true
+      },
+      "metrics": {
+        "trades": 51,
+        "wins": 26,
+        "win_pct": 50.98039216,
+        "net_usdt": 25.21883466,
+        "return_pct": 2.52188347,
+        "max_drawdown_pct": -3.36867017,
+        "profit_factor": 1.27133448,
+        "fees_paid_usdt": 5.0864265,
+        "funding_cashflow_usdt": 1.6169658,
+        "long_count": 27,
+        "long_net_usdt": -1.98672801,
+        "short_net_usdt": 27.20556266,
+        "peak_legs": 2,
+        "exit_counts": {
+          "supertrend": 18,
+          "stop": 23,
+          "break_even": 2,
+          "trail": 8
+        }
+      }
+    },
+    "Author inputs \u00b7 2026 only": {
+      "start_utc": "2026-01-01T00:00:00Z",
+      "config": {
+        "profile": "author",
+        "fee": 0.0005,
+        "slippage_ticks": 3,
+        "trail": true,
+        "target": false,
+        "time_close": false,
+        "use_funding": true
+      },
+      "metrics": {
+        "trades": 130,
+        "wins": 66,
+        "win_pct": 50.76923077,
+        "net_usdt": 112.68158195,
+        "return_pct": 11.26815819,
+        "max_drawdown_pct": -3.68513907,
+        "profit_factor": 1.5996332,
+        "fees_paid_usdt": 12.95347637,
+        "funding_cashflow_usdt": 2.41196216,
+        "long_count": 72,
+        "long_net_usdt": 6.48485349,
+        "short_net_usdt": 106.19672845,
+        "peak_legs": 2,
+        "exit_counts": {
+          "trail": 21,
+          "stop": 54,
+          "supertrend": 47,
+          "break_even": 8
+        }
+      }
+    },
+    "Longer price history, no funding": {
+      "start_utc": "2022-12-18T12:00:00Z",
+      "config": {
+        "profile": "post",
+        "fee": 0.0005,
+        "slippage_ticks": 3,
+        "trail": true,
+        "target": false,
+        "time_close": false,
+        "use_funding": false
+      },
+      "metrics": {
+        "trades": 217,
+        "wins": 107,
+        "win_pct": 49.30875576,
+        "net_usdt": 118.76741727,
+        "return_pct": 11.87674173,
+        "max_drawdown_pct": -4.56705272,
+        "profit_factor": 1.33941134,
+        "fees_paid_usdt": 21.7283131,
+        "funding_cashflow_usdt": 0.0,
+        "long_count": 123,
+        "long_net_usdt": 86.21168635,
+        "short_net_usdt": 32.55573093,
+        "peak_legs": 2,
+        "exit_counts": {
+          "break_even": 12,
+          "supertrend": 66,
+          "trail": 44,
+          "stop": 95
+        }
+      }
+    }
+  }
+}
